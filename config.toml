@@ -1,0 +1,17 @@
+[paths]
+
+# Path to your private-build-plans file
+plans = "/home/mercury/Projects/Dotfiles/fonts/IosevkaMonoVE/private-build-plans.toml"
+
+# Path to your Iosevka source directory
+iosevka = "/home/mercury/Projects/Iosevka/Iosevka-34.9.2"
+
+# Path to your Nerd Fonts Patcher directory
+nfpatcher = "/home/mercury/Projects/NerdFontsPatcher"
+
+# Path to your intended output directory
+output = "/home/mercury/Projects/Dotfiles/fonts/IosevkaMonoVE"
+
+# Path to final install directory
+install = "/home/mercury/.local/share/fonts/IosevkaMonoVE"
+
