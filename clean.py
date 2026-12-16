@@ -11,5 +11,5 @@ def cleanIosevka(dir):
     subprocess.run('npm run clean', shell=True, cwd=dir)
 
 def rmPatchedFiles(dir):
-    for file in dir.iterdir():
+    for file in dir.glob('*.ttf'):
         file.unlink(missing_ok=True)
