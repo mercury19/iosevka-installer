@@ -9,12 +9,12 @@ import config
 import clean
 
 
-def class VariantValidationError(Exception):
+class VariantValidationError(Exception):
     pass
 
 
 def getVariant(file):
-    return file.name.split(sep='-')[1]
+    return file.stem.split(sep='-')[1]
 
 # dir: Path object pointing to Iosevka directory
 # id: String id from the private-build-plans file
@@ -106,9 +106,10 @@ def build(config):
 
     target = expectedFiles(config)
     print(target)
+    return
 
     try:
-        subprocess.run(shelx.split(f'npm run build -- ttf::{config['id']}'), check=True, cwd=config['iosevka'])
+        subprocess.run(shlex.split(f'npm run build -- ttf::{config['id']}'), check=True, cwd=config['iosevka'])
         validateFiles(target['iosevka'], config['ttf'])
     except (Exception, KeyboardInterrupt):
         print('Something went wrong! Cleaning Iosevka directory and removing build file.')
@@ -142,7 +143,7 @@ def build(config):
 
     print('Build successful! Cleaning up artifacts...')
     clean.rmPatchedFiles(config['stage'])
-    clean.cleanIosevka(['iosevka'])
+    clean.cleanIosevka(config['iosevka'])
     clean.rmPlans(config['iosevka'])
     print(f'Artifacts clean! Generated files are in {config['output'}. Run fontbuilder install to install the font.')
 

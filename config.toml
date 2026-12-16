@@ -13,5 +13,5 @@ nfpatcher = "/home/mercury/Projects/NerdFontsPatcher"
 output = "/home/mercury/Projects/Dotfiles/fonts/IosevkaMonoVE"
 
 # Path to final install directory
-install = "/home/mercury/.local/share/fonts/IosevkaMonoVE"
+# install = "/home/mercury/.local/share/fonts/IosevkaMonoVE"
 
